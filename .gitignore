@@ -1,0 +1,60 @@
+# Nested Git repositories (auto-populated by dual_push.sh for subdirs containing .git)
+**/.git/
+
+# Media (Audio / Video)
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wmv
+
+# Archives & Disk Images
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.dmg
+*.iso
+*.pkg
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Dependencies, Caches & Build Artifacts
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+.next/
+.cache/
+.phpunit.cache/
+backups/
+*.log

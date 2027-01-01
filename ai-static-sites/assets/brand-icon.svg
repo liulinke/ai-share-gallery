@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AI Share Gallery">
+  <rect width="64" height="64" rx="10" fill="#141414"/>
+  <!-- High-contrast editorial serif A -->
+  <path fill="#f6f2ea" fill-rule="evenodd" d="M21.8 14.5 H23.0 L33.4 46.2 Q34.1 47.4 36.2 47.4 V49 H25.2 V47.4 Q27.1 47.4 27.4 46.2 L24.9 39.4 H17.1 L14.8 46.2 Q14.5 47.4 17.6 47.4 V49 H8.5 V47.4 Q10.9 47.4 11.7 46.2 Z M21.0 26.8 L17.8 37.2 H24.2 Z"/>
+  <!-- High-contrast editorial serif I -->
+  <path fill="#f6f2ea" d="M37.6 15 H48.4 V16.6 Q45.8 16.8 45.8 19.2 V44.8 Q45.8 47.2 48.4 47.4 V49 H37.6 V47.4 Q40.2 47.2 40.2 44.8 V19.2 Q40.2 16.8 37.6 16.6 Z"/>
+  <!-- Terracotta accent period -->
+  <circle cx="52.8" cy="46.2" r="2.85" fill="#e05a2b"/>
+</svg>

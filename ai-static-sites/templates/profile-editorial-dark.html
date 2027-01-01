@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创作者主页</title>
+<link rel="icon" type="image/svg+xml" href="/_aiss/favicon.svg">
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.loli.net/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap">
+<style>
+	:root {
+		--bg: #101010;
+		--surface: #181818;
+		--surface-hover: #1f1f1f;
+		--border: #262626;
+		--border-hover: #404040;
+		--text: #f3f3f1;
+		--text-secondary: #b8b8b2;
+		--muted: #80807a;
+		--serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+		--sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+		--mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+	}
+	* { box-sizing: border-box; }
+	html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+	body {
+		font-family: var(--sans);
+		font-size: 15px;
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+	a { color: inherit; text-decoration: none; }
+	.page {
+		width: 100%;
+		max-width: 1180px;
+		margin: 0 auto;
+		padding: 28px 24px 64px;
+		flex: 1;
+	}
+	.topbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 24px;
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--text-secondary);
+		transition: color 0.15s ease;
+	}
+	.back-link:hover { color: #ffffff; }
+	.hero {
+		border: 1px solid var(--border);
+		background: var(--surface);
+		overflow: hidden;
+		margin-bottom: 32px;
+	}
+	.banner {
+		position: relative;
+		height: 220px;
+		overflow: hidden;
+		background: #151515;
+	}
+	.banner img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+	.banner-fallback {
+		width: 100%;
+		height: 100%;
+		position: relative;
+	}
+	.banner-fallback::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+		background-size: 32px 32px;
+	}
+	.hero-body {
+		padding: 0 28px 26px;
+		position: relative;
+	}
+	.avatar-wrap {
+		margin-top: -40px;
+		margin-bottom: 14px;
+		width: 80px;
+		height: 80px;
+		border-radius: 50%;
+		border: 3px solid var(--surface);
+		background: #242424;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-family: var(--serif);
+		font-size: 30px;
+		color: var(--text);
+		position: relative;
+	}
+	.avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.creator-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 10px 16px;
+	}
+	.creator-name {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 30px;
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: 0.02em;
+	}
+	.creator-handle {
+		font-family: var(--mono);
+		font-size: 13px;
+		color: var(--muted);
+		margin-left: 10px;
+	}
+	.creator-stats {
+		font-size: 13px;
+		color: var(--muted);
+	}
+	.creator-bio {
+		margin: 12px 0 0;
+		color: var(--text-secondary);
+		max-width: 720px;
+		white-space: pre-line;
+	}
+	.toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 20px;
+	}
+	.section-title {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 18px;
+		font-weight: 500;
+		color: var(--text);
+	}
+	.search-input {
+		width: 260px;
+		max-width: 100%;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--text);
+		padding: 8px 12px;
+		font-size: 14px;
+		outline: none;
+		transition: border-color 0.15s ease;
+	}
+	.search-input::placeholder { color: var(--muted); }
+	.search-input:focus { border-color: var(--border-hover); }
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		padding: 22px 22px 18px;
+		transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+	}
+	.card:hover {
+		border-color: var(--border-hover);
+		background: var(--surface-hover);
+		transform: translateY(-2px);
+	}
+	.card h2 {
+		margin: 0 0 10px;
+		font-family: var(--serif);
+		font-size: 19px;
+		font-weight: 500;
+		line-height: 1.4;
+		word-break: break-word;
+	}
+	.card h2 a::after { content: ""; position: absolute; inset: 0; }
+	.card p {
+		margin: 0 0 18px;
+		color: var(--text-secondary);
+		font-size: 14px;
+		flex: 1;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		word-break: break-word;
+	}
+	.meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		font-size: 12px;
+		color: var(--muted);
+		border-top: 1px solid var(--border);
+		padding-top: 12px;
+	}
+	.open { color: var(--text-secondary); letter-spacing: 0.03em; }
+	.card:hover .open { color: #ffffff; }
+	.pager { margin-top: 36px; text-align: center; }
+	.load-more {
+		appearance: none;
+		background: transparent;
+		color: var(--text-secondary);
+		border: 1px solid var(--border-hover);
+		padding: 10px 28px;
+		font-size: 14px;
+		cursor: pointer;
+	}
+	.load-more:hover:not(:disabled) { background: var(--surface-hover); color: #ffffff; }
+	.load-more:disabled { opacity: 0.5; cursor: default; }
+	.empty {
+		border: 1px dashed var(--border-hover);
+		background: var(--surface);
+		padding: 56px 24px;
+		text-align: center;
+		color: var(--muted);
+	}
+	.empty h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; color: var(--text); }
+	.footer {
+		border-top: 1px solid var(--border);
+		padding: 20px 24px 32px;
+		text-align: center;
+		font-size: 12px;
+		color: var(--muted);
+	}
+	.footer a:hover { color: var(--text-secondary); }
+	@media (max-width: 1023px) {
+		.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 639px) {
+		.page { padding: 20px 16px 48px; }
+		.banner { height: 150px; }
+		.hero-body { padding: 0 18px 20px; }
+		.avatar-wrap { width: 64px; height: 64px; margin-top: -32px; font-size: 24px; }
+		.creator-name { font-size: 24px; }
+		.toolbar { flex-direction: column; align-items: stretch; }
+		.search-input { width: 100%; }
+		.grid { grid-template-columns: 1fr; gap: 14px; }
+	}
+</style>
+</head>
+<body>
+<main class="page">
+	<nav class="topbar">
+		<a class="back-link" id="back-home" href="/">← 返回创作者目录</a>
+		<span id="top-site-name"></span>
+	</nav>
+
+	<section class="hero">
+		<div class="banner" id="banner"></div>
+		<div class="hero-body">
+			<div class="avatar-wrap" id="avatar-wrap"></div>
+			<div class="creator-row">
+				<div>
+					<h1 class="creator-name" id="creator-name" style="display:inline"></h1>
+					<span class="creator-handle" id="creator-handle"></span>
+				</div>
+				<div class="creator-stats" id="creator-stats"></div>
+			</div>
+			<p class="creator-bio" id="creator-bio" hidden></p>
+		</div>
+	</section>
+
+	<div class="toolbar">
+		<h2 class="section-title">全部公开作品</h2>
+		<input type="search" class="search-input" id="search-input" placeholder="筛选作品标题或简介…">
+	</div>
+
+	<ul class="grid" id="site-grid" aria-live="polite"></ul>
+
+	<div class="empty" id="empty-state" hidden>
+		<h2 id="empty-title">还没有公开的作品</h2>
+		<p id="empty-desc">这位创作者暂时还没有公开发布任何静态站点。</p>
+	</div>
+
+	<div class="pager" id="pager" hidden>
+		<button type="button" class="load-more" id="load-more-btn">加载更多</button>
+	</div>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<!-- AISS_PROFILE_DATA -->
+<script>
+(function () {
+	var PALETTES = [
+		'linear-gradient(135deg, #1b2234 0%, #0f131d 100%)',
+		'linear-gradient(135deg, #2d1b24 0%, #140d11 100%)',
+		'linear-gradient(135deg, #192924 0%, #0d1613 100%)',
+		'linear-gradient(135deg, #2b2318 0%, #15110c 100%)',
+		'linear-gradient(135deg, #281e32 0%, #130e19 100%)'
+	];
+
+	function hashIndex(str) {
+		var h = 0;
+		for (var i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+		return Math.abs(h) % PALETTES.length;
+	}
+
+	function readData() {
+		var el = document.getElementById('aiss-profile-data');
+		if (!el) return null;
+		try { return JSON.parse(el.textContent || '{}'); } catch (e) { return null; }
+	}
+
+	var state = readData();
+	if (!state || !state.creator) return;
+	var creator = state.creator;
+
+	document.title = (creator.name || creator.nicename || '创作者') + '的静态作品' + (state.site_name ? ' · ' + state.site_name : '');
+	var backEl = document.getElementById('back-home');
+	if (state.home_url) backEl.href = state.home_url;
+	document.getElementById('top-site-name').textContent = state.site_name || '';
+
+	var bannerEl = document.getElementById('banner');
+	if (creator.cover_url) {
+		var cImg = document.createElement('img');
+		cImg.src = creator.cover_url;
+		cImg.alt = creator.name || '';
+		cImg.referrerPolicy = 'no-referrer';
+		bannerEl.appendChild(cImg);
+	} else {
+		var fb = document.createElement('div');
+		fb.className = 'banner-fallback';
+		fb.style.background = PALETTES[hashIndex(String(creator.nicename || 'a'))];
+		bannerEl.appendChild(fb);
+	}
+
+	var avWrap = document.getElementById('avatar-wrap');
+	if (creator.avatar) {
+		var aImg = document.createElement('img');
+		aImg.src = creator.avatar;
+		aImg.alt = '';
+		aImg.referrerPolicy = 'no-referrer';
+		avWrap.appendChild(aImg);
+	} else {
+		avWrap.textContent = String(creator.name || creator.nicename || '?').trim().slice(0, 1).toUpperCase();
+	}
+
+	document.getElementById('creator-name').textContent = creator.name || creator.nicename || '';
+	document.getElementById('creator-handle').textContent = creator.nicename ? ('@' + creator.nicename) : '';
+	document.getElementById('creator-stats').textContent = '共 ' + (state.total_sites || 0) + ' 个公开站点';
+
+	if (creator.bio && String(creator.bio).trim() !== '') {
+		var bioEl = document.getElementById('creator-bio');
+		bioEl.textContent = creator.bio;
+		bioEl.hidden = false;
+	}
+
+	var footerEl = document.getElementById('site-footer');
+	if (state.main_url && state.site_name) {
+		footerEl.textContent = '发布于 ';
+		var fl = document.createElement('a');
+		fl.href = state.main_url;
+		fl.textContent = state.site_name;
+		footerEl.appendChild(fl);
+		if (state.support_url) {
+			footerEl.appendChild(document.createTextNode(' · '));
+			var sl = document.createElement('a');
+			sl.href = state.support_url;
+			sl.textContent = '使用指南';
+			footerEl.appendChild(sl);
+		}
+		if (state.support_email) {
+			footerEl.appendChild(document.createTextNode(' · '));
+			var rl = document.createElement('a');
+			rl.href = 'mailto:' + state.support_email + '?subject=' + encodeURIComponent('违规内容举报');
+			rl.textContent = '违规举报';
+			footerEl.appendChild(rl);
+		}
+		if (state.icp_number) {
+			footerEl.appendChild(document.createTextNode(' · '));
+			var il = document.createElement('a');
+			il.href = 'https://beian.miit.gov.cn/';
+			il.target = '_blank';
+			il.rel = 'noopener';
+			il.textContent = state.icp_number;
+			footerEl.appendChild(il);
+		}
+	}
+
+	var allSites = Array.isArray(state.sites) ? state.sites.slice() : [];
+	var gridEl = document.getElementById('site-grid');
+	var emptyEl = document.getElementById('empty-state');
+	var emptyTitle = document.getElementById('empty-title');
+	var emptyDesc = document.getElementById('empty-desc');
+	var searchEl = document.getElementById('search-input');
+	var pagerEl = document.getElementById('pager');
+	var loadBtn = document.getElementById('load-more-btn');
+
+	var currentPage = state.page || 1;
+	var perPage = state.per_page || 24;
+	var hasMore = Boolean(state.has_more);
+
+	function buildCard(site) {
+		var li = document.createElement('li');
+		var art = document.createElement('article');
+		art.className = 'card';
+
+		if (site.cover_url) {
+			var thumbLink = document.createElement('a');
+			thumbLink.href = site.url || '#';
+			thumbLink.style.display = 'block';
+			thumbLink.style.margin = '-20px -22px 14px';
+			thumbLink.style.aspectRatio = '16 / 9';
+			thumbLink.style.overflow = 'hidden';
+			thumbLink.style.background = '#141414';
+			thumbLink.style.borderBottom = '1px solid rgba(255,255,255,0.08)';
+			thumbLink.style.boxShadow = 'inset 0 0 0 1px rgba(255,255,255,0.08)';
+			var img = document.createElement('img');
+			img.src = site.cover_url;
+			img.alt = site.title || site.slug || '';
+			img.loading = 'lazy';
+			img.style.width = '100%';
+			img.style.height = '100%';
+			img.style.objectFit = 'cover';
+			img.style.display = 'block';
+			thumbLink.appendChild(img);
+			art.appendChild(thumbLink);
+		}
+
+		var h2 = document.createElement('h2');
+		var a = document.createElement('a');
+		a.href = site.url || '#';
+		a.textContent = site.title || site.slug || '未命名站点';
+		h2.appendChild(a);
+		art.appendChild(h2);
+
+		var p = document.createElement('p');
+		p.textContent = (site.description && String(site.description).trim() !== '') ? site.description : '暂无简介';
+		art.appendChild(p);
+
+		var meta = document.createElement('div');
+		meta.className = 'meta';
+		var tm = document.createElement('time');
+		tm.textContent = (site.modified || '') + (site.views > 0 ? (' · ' + site.views + ' 次浏览') : '');
+		var op = document.createElement('span');
+		op.className = 'open';
+		op.textContent = '打开 →';
+		meta.appendChild(tm);
+		meta.appendChild(op);
+		art.appendChild(meta);
+
+		li.appendChild(art);
+		return li;
+	}
+
+	function renderList() {
+		var q = (searchEl.value || '').trim().toLowerCase();
+		var filtered = q === '' ? allSites : allSites.filter(function (s) {
+			return String(s.title || '').toLowerCase().indexOf(q) !== -1 ||
+				String(s.description || '').toLowerCase().indexOf(q) !== -1 ||
+				String(s.slug || '').toLowerCase().indexOf(q) !== -1;
+		});
+
+		gridEl.textContent = '';
+		if (filtered.length === 0) {
+			emptyEl.hidden = false;
+			if (allSites.length === 0) {
+				emptyTitle.textContent = '还没有公开的作品';
+				emptyDesc.textContent = '这位创作者暂时还没有公开发布任何静态站点。';
+			} else {
+				emptyTitle.textContent = '未找到匹配的作品';
+				emptyDesc.textContent = '试试换一个关键词。';
+			}
+		} else {
+			emptyEl.hidden = true;
+			var frag = document.createDocumentFragment();
+			for (var i = 0; i < filtered.length; i++) frag.appendChild(buildCard(filtered[i]));
+			gridEl.appendChild(frag);
+		}
+		pagerEl.hidden = !hasMore;
+	}
+
+	searchEl.addEventListener('input', renderList);
+	renderList();
+
+	loadBtn.addEventListener('click', function () {
+		if (!hasMore || !state.api_url) return;
+		loadBtn.disabled = true;
+		loadBtn.textContent = '加载中…';
+		var nextPage = currentPage + 1;
+		fetch(state.api_url + '?page=' + encodeURIComponent(nextPage) + '&per_page=' + encodeURIComponent(perPage), { credentials: 'omit' })
+			.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+			.then(function (next) {
+				var list = Array.isArray(next.sites) ? next.sites : [];
+				allSites = allSites.concat(list);
+				currentPage = next.page || nextPage;
+				hasMore = Boolean(next.has_more);
+				loadBtn.disabled = false;
+				loadBtn.textContent = '加载更多';
+				renderList();
+			})
+			.catch(function () {
+				loadBtn.disabled = false;
+				loadBtn.textContent = '加载失败，点击重试';
+			});
+	});
+})();
+</script>
+</body>
+</html>
